@@ -1,0 +1,130 @@
+.movie-list {
+  width: 100%;
+}
+
+.movie-list__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.movie-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 1200px) {
+  .movie-list__grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .movie-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Skeleton */
+.movie-list__skeleton {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.movie-list__skeleton-poster {
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(135deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.movie-list__skeleton-info {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.movie-list__skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.movie-list__skeleton-line--short {
+  width: 60%;
+}
+
+/* Error */
+.movie-list__error {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.movie-list__error-detail {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Empty */
+.movie-list__empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.movie-list__empty span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Load More */
+.movie-list__load-more {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.movie-list__load-btn {
+  padding: 12px 40px;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.movie-list__load-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.02);
+}
+
+.movie-list__load-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.movie-list__loading-more {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.movie-list__grid--loading {
+  pointer-events: none;
+}

@@ -1,0 +1,7 @@
+services:
+  movie-tracker:
+    build: .
+    container_name: movie-tracker
+    ports:
+      - "3000:80"
+    restart: unless-stopped

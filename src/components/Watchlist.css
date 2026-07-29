@@ -1,0 +1,67 @@
+.watchlist {
+  width: 100%;
+}
+
+.watchlist__header {
+  margin-bottom: 24px;
+}
+
+.watchlist__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.watchlist__count {
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  background: var(--gold);
+  color: #000;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.watchlist__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 1200px) {
+  .watchlist__grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .watchlist__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+.watchlist__empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.watchlist__empty-icon {
+  font-size: 4rem;
+  display: block;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.watchlist__empty-text {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.watchlist__empty-hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}

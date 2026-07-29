@@ -1,0 +1,137 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(26, 26, 46, 0.95);
+}
+
+.app-header__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.app-header__brand:hover {
+  opacity: 0.85;
+}
+
+.app-header__brand-icon {
+  font-size: 1.5rem;
+}
+
+/* Navigation */
+.app-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.app-nav__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+
+.app-nav__btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.app-nav__btn.active {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.app-nav__btn-icon {
+  font-size: 1.1rem;
+}
+
+.app-nav__badge {
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* Sections */
+.app-section {
+  animation: fadeSlideIn 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app-header__inner {
+    padding: 0 16px;
+  }
+
+  .app-header__brand span {
+    display: none;
+  }
+
+  .app-nav__btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .app-nav__btn-text {
+    display: none;
+  }
+
+  .app-main {
+    padding: 20px 16px;
+  }
+}
